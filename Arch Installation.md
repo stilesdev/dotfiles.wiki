@@ -35,7 +35,7 @@ With a standard SATA drive, the disk will typically be listed as `/dev/sda`, whi
 Once finished, the drive should have four partitions with the following layout:
 ```
 /dev/sda1  EFI System           550 MiB
-/dev/sda2  Linux root (x86-64)  25 MiB
+/dev/sda2  Linux root (x86-64)  25 GiB
 /dev/sda3  Linux home           Remaining space
 /dev/sda4  Linux swap           Variable - see below
 ```
