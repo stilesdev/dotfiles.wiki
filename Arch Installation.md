@@ -126,6 +126,12 @@ Add matching entries to `/etc/hosts`
 ln -s /dev/null /etc/udev/rules.d/80-net-setup-link.rules
 ```
 
+### Install wifi-menu dependencies ###
+Only needed if wifi-menu will be used to configure wireless connections on the installed system.
+```
+pacman -S dialog wpa_supplicant
+```
+
 ### Set root password
 ```
 passwd
