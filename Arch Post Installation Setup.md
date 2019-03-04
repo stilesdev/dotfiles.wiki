@@ -1,0 +1,33 @@
+# Post-Installation Setup #
+Steps to follow after completing system setup in [Arch Linux Installation](Arch-Installation).
+
+## Desktop Setup ##
+Note: Make sure Yubikey is plugged in for later GPG configuration.
+
+### Install yay AUR helper ###
+```
+git clone https://aur.archlinux.org/yay.git
+cd yay
+makepkg -si
+```
+
+### Install yadm (Yet Another Dotfiles Manager) ###
+```
+yay -S yadm
+```
+
+### Clone this dotfiles repository (automatically runs bootstrap script) ###
+```
+yadm clone https://github.com/mstiles92/dotfiles.git --bootstrap
+```
+
+## Manual Installations ##
+
+* [PrivateInternetAccess](https://www.privateinternetaccess.com/installer/download_installer_linux)
+```
+tar -xzf pia*.tar.gz
+./pia-*-installer-linux.sh
+```
+
+## Synergy Configuration ##
+Start `synergy`, enter license key, enter server hostname, and accept SSL certificate. Repeat as root to allow Synergy to run before login.
