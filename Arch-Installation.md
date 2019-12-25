@@ -82,7 +82,7 @@ curl "https://www.archlinux.org/mirrorlist/?country=US&protocol=https&ip_version
 
 ### Install base packages ###
 ```
-pacstrap /mnt base base-devel vim git
+pacstrap /mnt base base-devel linux linux-firmware dhcpcd inetutils man-db man-pages netctl vim git
 ```
 
 ### Generate fstab file ###
