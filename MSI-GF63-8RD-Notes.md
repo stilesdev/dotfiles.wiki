@@ -18,7 +18,7 @@ title	Arch Linux
 linux 	/vmlinuz-linux
 initrd  /intel-ucode.img
 initrd  /initramfs-linux.img
-options root=<root partition> rootfstype=ext4 pcie_aspm=off nouveau.modeset=0 iwlwifi.11n_disable=1 iwlwifi.swcrypto=1 rw add_efi_memmap
+options root=<root partition> rootfstype=ext4 pcie_aspm=off nouveau.modeset=0 iwlwifi.11n_disable=8 iwlwifi.swcrypto=1 rw add_efi_memmap
 ```
 
 ## Additional Information ##
