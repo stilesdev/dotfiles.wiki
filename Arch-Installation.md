@@ -17,7 +17,27 @@ Internet access is required during installation. If using a wired connection, co
 
 Connect the flash drive to the machine, and boot to the live media. Once booted, check that the system is booted in UEFI mode using `ls /sys/firmware/efi/efivars`
 
-If using a wireless connection during setup, run `wifi-menu` and follow the prompts to connect to the network.
+### Connect to Wi-Fi
+
+Newer installation medias use `iwctl` to configure Wi-Fi networks during setup.
+
+List all devices:
+
+`[iwd]# device list`
+
+Scan for networks:
+
+`[iwd]# station <device> scan`
+
+List all available networks:
+
+`[iwd]# station <device> get-networks`
+
+Connect to a network:
+
+`[iwd]# station <device> connect <ssid>`
+
+If using and older installation media, instead run `wifi-menu` and follow the prompts to connect to the network.
 
 Verify internet connectivity by pinging any site before proceeding.
 
