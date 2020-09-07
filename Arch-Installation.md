@@ -37,7 +37,7 @@ Connect to a network:
 
 `[iwd]# station <device> connect <ssid>`
 
-If using and older installation media, instead run `wifi-menu` and follow the prompts to connect to the network.
+If using an older installation media, instead run `wifi-menu` and follow the prompts to connect to the network.
 
 Verify internet connectivity by pinging any site before proceeding.
 
