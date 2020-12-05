@@ -16,6 +16,11 @@ makepkg -si
 yay -S yadm
 ```
 
+### Remove default .bashrc to avoid conflict when cloning dotfiles ###
+```
+rm ~/.bashrc
+```
+
 ### Clone this dotfiles repository (automatically runs bootstrap script) ###
 ```
 yadm clone https://github.com/mstiles92/dotfiles.git --bootstrap
