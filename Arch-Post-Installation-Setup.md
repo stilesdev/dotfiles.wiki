@@ -36,3 +36,9 @@ tar -xzf pia*.tar.gz
 
 ## Synergy Configuration ##
 Start `synergy`, enter license key, enter server hostname, and accept SSL certificate. Repeat as root to allow Synergy to run before login.
+
+## Mounting Network Shares ##
+Create files with authentication details as described here: [Storing share passwords](https://wiki.archlinux.org/index.php/samba#Storing_share_passwords)
+
+Create systemd units as described here: 
+[Automatic mounting](https://wiki.archlinux.org/index.php/samba#As_systemd_unit)
