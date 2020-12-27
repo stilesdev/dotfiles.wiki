@@ -205,6 +205,11 @@ systemctl enable dhcpcd.service
 netctl enable <profile>
 ```
 
+### Enable NTP service ###
+```
+timedatectl set-ntp true
+```
+
 ### Create user account with sudo priviledges ###
 Grant sudo priviledges to the `wheel` group by running `visudo` and uncommenting the associated line.
 ```
