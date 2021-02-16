@@ -97,7 +97,7 @@ swapon /dev/sda4
 
 ### Download a current pacman mirror list ###
 ```
-curl "https://www.archlinux.org/mirrorlist/?country=US&protocol=https&ip_version=4&use_mirror_status=on" | cut -c2- > /etc/pacman.d/mirrorlist
+curl "https://archlinux.org/mirrorlist/?country=US&protocol=https&ip_version=4&use_mirror_status=on" | cut -c2- > /etc/pacman.d/mirrorlist
 ```
 
 ### Install base packages ###
