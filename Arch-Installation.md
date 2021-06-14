@@ -71,7 +71,8 @@ For each partition:
 - Enter `n` to create a new partition, then follow the prompts to define the size of the partition.
 - Enter `t` to change the partition type, then enter the number for the desired partition type:
     - EFI System: `1`
-    - Linux root (x86-64): `24`
+    - Linux root (x86-64): `23`
+    - Linux var: `31`
     - Linux home: `28`
     - Linux swap: `19`
 
