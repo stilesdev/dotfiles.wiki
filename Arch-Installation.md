@@ -202,7 +202,6 @@ If using a wireless connection, run `wifi-menu -o` and follow the prompts to con
 
 To connect to the configured network on startup, run:
 ```
-systemctl enable dhcpcd.service
 netctl enable <profile>
 ```
 
