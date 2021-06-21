@@ -1,12 +1,12 @@
 This machine needed a few tweaks to get Arch Linux running smoothly on it. I am adding these notes as a reminder of the issues I ran into, and the additional configuration changes I had to make to fix them.
 
-## EDAC errors spamming the login console ##
+### EDAC errors spamming the login console ###
 Blacklist the module causing the errors by adding `blacklist skx_edac` to `/etc/modprobe.d/modprobe.conf`
 
-## No network link over ethernet occasionally upon boot ##
+### No network link over ethernet occasionally upon boot ###
 Add this option to the netctl profile for the ethernet connection: `SkipNoCarrier=yes`
 
-## NVMe SSD becoming unavailable, causing filesystems to remount as read-only ##
+### NVMe SSD becoming unavailable, causing filesystems to remount as read-only ###
 
 Add kernel options to the boot loader entry for Arch at `/boot/loader/entries/arch.conf`:
 
