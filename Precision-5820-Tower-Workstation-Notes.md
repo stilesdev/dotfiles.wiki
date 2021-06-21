@@ -1,4 +1,3 @@
-# Precision 5820 Tower Workstation #
 This machine needed a few tweaks to get Arch Linux running smoothly on it. I am adding these notes as a reminder of the issues I ran into, and the additional configuration changes I had to make to fix them.
 
 ## EDAC errors spamming the login console ##
