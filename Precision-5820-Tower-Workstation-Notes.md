@@ -1,5 +1,8 @@
 This machine needed a few tweaks to get Arch Linux running smoothly on it. I am adding these notes as a reminder of the issues I ran into, and the additional configuration changes I had to make to fix them.
 
+### Setting up disk encryption ###
+[Encrypting an Entire System - LVM on LUKS](https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system#LVM_on_LUKS)
+
 ### EDAC errors spamming the login console ###
 Blacklist the module causing the errors by adding `blacklist skx_edac` to `/etc/modprobe.d/modprobe.conf`
 
