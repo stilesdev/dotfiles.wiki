@@ -22,3 +22,8 @@ Enable TRIM support, and disable the read and write workqueues on an existing en
 ```
 # cryptsetup --perf-no_read_workqueue --perf-no_write_workqueue --allow-discards --persistent refresh cryptlvm
 ```
+
+Enable periodic TRIM, which runs fstrim once per week:
+```
+# systemctl enable fstrim.timer
+```
