@@ -21,9 +21,21 @@ yay -S yadm
 rm ~/.bashrc
 ```
 
-### Clone this dotfiles repository (automatically runs bootstrap script) ###
+### Clone this dotfiles repository ###
 ```
-yadm clone https://github.com/mstiles92/dotfiles.git --bootstrap
+yadm clone https://github.com/stilesdev/dotfiles.git --no-bootstrap
+```
+
+### Configure settings in bootstrap script if this is a new machine ###
+```
+vim .config/yadm/bootstrap
+```
+
+Add/edit entries in the case statement just below the package lists for the new hostname.
+
+### Run bootstrap script
+```
+yadm bootstrap
 ```
 
 ## Manual Installations ##

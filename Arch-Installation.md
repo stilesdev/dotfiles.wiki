@@ -15,7 +15,7 @@ Use [Rufus](https://rufus.ie) to create a bootable USB flash drive with GPT part
 
 Internet access is required during installation. If using a wired connection, connect the ethernet cable to the machine before booting, and the machine will automatically receive an IP address via DHCP. If using wireless, see below for steps to connect once booted into the live media.
 
-Connect the flash drive to the machine, and boot to the live media. Once booted, check that the system is booted in UEFI mode using `ls /sys/firmware/efi/efivars`
+Connect the flash drive to the machine, and boot to the live media. Once booted, check that the system is booted in 64-bit UEFI mode using `cat /sys/firmware/efi/fw_platform_size`, which should return `64`.
 
 ### Connect to Wi-Fi
 
@@ -54,8 +54,8 @@ With a standard SATA drive, the disk will typically be listed as `/dev/sda`, whi
 
 Once finished, the drive should have four partitions with the following layout:
 ```
-/dev/sda1  EFI System           550 MiB
-/dev/sda2  Linux root (x86-64)  25 GiB
+/dev/sda1  EFI System           1 GiB
+/dev/sda2  Linux root (x86-64)  25 GiB (or more if enough space on drive)
 /dev/sda3  Linux home           Remaining space
 /dev/sda4  Linux swap           Variable - see below
 ```
@@ -72,15 +72,15 @@ For each partition:
 - Enter `t` to change the partition type, then enter the number for the desired partition type:
     - EFI System: `1`
     - Linux root (x86-64): `23`
-    - Linux var: `31`
-    - Linux home: `28`
+    - Linux var: `45`
+    - Linux home: `42`
     - Linux swap: `19`
 
 Once finished, enter `p` to list the partition table and confirm that everything looks correct, then enter `w` to write changes to the disk and exit.
 
 ### Format the partitions ###
 ```
-mkfs.fat /dev/sda1
+mkfs.fat -F 32 /dev/sda1
 mkfs.ext4 /dev/sda2
 mkfs.ext4 /dev/sda3
 mkswap /dev/sda4
@@ -89,10 +89,8 @@ mkswap /dev/sda4
 ### Mount the partitions ###
 ```
 mount /dev/sda2 /mnt
-mkdir /mnt/boot
-mount /dev/sda1 /mnt/boot
-mkdir /mnt/home
-mount /dev/sda3 /mnt/home
+mount --mkdir /dev/sda1 /mnt/boot
+mount --mkdir /dev/sda3 /mnt/home
 swapon /dev/sda4
 ```
 
@@ -203,6 +201,7 @@ If using a wireless connection, run `wifi-menu -o` and follow the prompts to con
 To connect to the configured network on startup, run:
 ```
 netctl enable <profile>
+netctl start <profile>
 ```
 
 ### Enable NTP service ###
