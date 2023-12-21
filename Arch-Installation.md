@@ -1,4 +1,3 @@
-# Arch Linux System Installation #
 Arch Linux is installed by booting the target computer to an Arch livecd image (typically on a flash drive), which includes all of the needed utilities to install the operating system onto the target drive. Note that these steps are tailored toward UEFI systems, and would need to be adjusted to boot on systems running in BIOS or CSM mode.
 
 ## Useful Links ##
@@ -10,16 +9,15 @@ Arch Linux is installed by booting the target computer to an Arch livecd image (
     - Boot Loader: [systemd-boot](https://wiki.archlinux.org/index.php/Systemd-boot)
 
 ## Installation Steps ##
-### Booting the Arch installer media ###
-Use [Rufus](https://rufus.ie) to create a bootable USB flash drive with GPT partition scheme, for a UEFI target system. If prompted, choose to write the image in dd mode.
 
+### Booting the Arch installer media ###
 Internet access is required during installation. If using a wired connection, connect the ethernet cable to the machine before booting, and the machine will automatically receive an IP address via DHCP. If using wireless, see below for steps to connect once booted into the live media.
 
 Connect the flash drive to the machine, and boot to the live media. Once booted, check that the system is booted in 64-bit UEFI mode using `cat /sys/firmware/efi/fw_platform_size`, which should return `64`.
 
 ### Connect to Wi-Fi
 
-Newer installation medias use `iwctl` to configure Wi-Fi networks during setup.
+Run `iwctl` to configure Wi-Fi networks during setup.
 
 List all devices:
 
@@ -37,15 +35,7 @@ Connect to a network:
 
 `[iwd]# station <device> connect <ssid>`
 
-If using an older installation media, instead run `wifi-menu` and follow the prompts to connect to the network.
-
 Verify internet connectivity by pinging any site before proceeding.
-
-### Update the system clock ###
-```
-timedatectl set-ntp true
-timedatectl status
-```
 
 ### Partition the drive ###
 Display detected drives using `fdisk -l`.
@@ -69,7 +59,7 @@ fdisk /dev/sda
 
 For each partition:
 - Enter `n` to create a new partition, then follow the prompts to define the size of the partition.
-- Enter `t` to change the partition type, then enter the number for the desired partition type:
+- Enter `t` to change the partition type, then enter the number for the desired partition type: (verify numbers as these can change over time)
     - EFI System: `1`
     - Linux root (x86-64): `23`
     - Linux var: `45`
@@ -94,96 +84,24 @@ mount --mkdir /dev/sda3 /mnt/home
 swapon /dev/sda4
 ```
 
-### Download a current pacman mirror list ###
+### Run the first setup script
 ```
-curl "https://archlinux.org/mirrorlist/?country=US&protocol=https&ip_version=4&use_mirror_status=on" | cut -c2- > /etc/pacman.d/mirrorlist
+cd <repo>/.bootstrap/system-install
+./1-after-creating-partitions.sh
 ```
-
-### Install base packages ###
-```
-pacstrap /mnt base base-devel linux linux-firmware dhcpcd inetutils man-db man-pages netctl openssh vim git
-```
-
-### Generate fstab file ###
-```
-genfstab -U /mnt >> /mnt/etc/fstab
-```
-Verify the resulting file is correct.
 
 ### Chroot into the new system ###
 ```
 arch-chroot /mnt
 ```
 
-### Set the time zone and hardware clock ###
-```
-ln -sf /usr/share/zoneinfo/US/Eastern /etc/localtime
-hwclock --systohc
-```
+### Enable 32-bit packages
 
-### Configure localization ###
-```
-sed -i "s/^\#\(en_US\.UTF\-8.*$\)/\1/" /etc/locale.gen
-echo "LANG=en_US.UTF-8" > /etc/locale.conf
-locale-gen
-```
+Edit `/etc/pacman.conf` and uncomment the `multilib` section.
 
-### Configure the hostname ###
+### Run the second setup script
 ```
-echo "hostname" > /etc/hostname
-```
-
-Add matching entries to `/etc/hosts`
-```
-127.0.0.1   localhost
-::1         localhost
-127.0.0.1   hostname.domain     hostname
-```
-
-### Use traditional interface names (eth0, wlan0, etc...) ###
-```
-ln -s /dev/null /etc/udev/rules.d/80-net-setup-link.rules
-```
-
-### Install wifi-menu dependencies ###
-Only needed if wifi-menu will be used to configure wireless connections on the installed system.
-```
-pacman -S dialog wpa_supplicant
-```
-
-### Set root password
-```
-passwd
-```
-
-### Enable 32-bit packages ###
-Edit `/etc/pacman.conf` and uncomment the `multilib` section, then run:
-```
-pacman -Syu
-```
-
-### Install Intel microcode updates ###
-```
-pacman -S intel-ucode
-```
-
-### Set up boot manager ###
-```
-bootctl --path=/boot install
-```
-Edit `/boot/loader/entries/arch.conf` to create a new loader entry for Arch, with the following contents:
-```
-title	Arch Linux
-linux 	/vmlinuz-linux
-initrd  /intel-ucode.img
-initrd  /initramfs-linux.img
-options root=/dev/sda2 rootfstype=ext4 rw add_efi_memmap
-```
-Edit `/boot/loader/loader.conf` with the following contents:
-```
-default arch
-timeout 1
-editor 1
+/root/2-chroot-as-root.sh
 ```
 
 ### Reboot into the installed system ###
@@ -202,18 +120,13 @@ To connect to the configured network on startup, run:
 ```
 netctl enable <profile>
 netctl start <profile>
+systemctl enable --now systemd-resolved.service
+ln -sf ../run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
 ```
 
 ### Enable NTP service ###
 ```
 timedatectl set-ntp true
-```
-
-### Create user account with sudo priviledges ###
-Grant sudo priviledges to the `wheel` group by running `visudo` and uncommenting the associated line.
-```
-useradd -m -G wheel <username>
-passwd <username>
 ```
 
 ### Desktop environment setup ###
