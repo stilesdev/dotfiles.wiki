@@ -120,8 +120,8 @@ To connect to the configured network on startup, run:
 ```
 netctl enable <profile>
 netctl start <profile>
-systemctl enable --now systemd-resolved.service
-ln -sf ../run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
+systemctl enable --now dhcpcd.service
+resolvconf -u
 ```
 
 ### Enable NTP service
