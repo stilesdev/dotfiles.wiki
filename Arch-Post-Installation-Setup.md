@@ -16,9 +16,9 @@ makepkg -si
 yay -S vcsh
 ```
 
-### Remove default .bashrc to avoid conflict when cloning dotfiles
+### Remove default bash files to avoid conflict when cloning dotfiles
 ```
-rm ~/.bashrc
+rm ~/.bashrc ~/.bash_profile
 ```
 
 ### Clone base dotfiles repository
