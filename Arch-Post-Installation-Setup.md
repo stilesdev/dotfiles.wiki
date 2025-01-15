@@ -58,14 +58,6 @@ Add/edit entries in the case statement just below the package lists for the new 
 ./.bootstrap/gui
 ```
 
-## Manual Installations
-
-* [PrivateInternetAccess](https://www.privateinternetaccess.com/installer/download_installer_linux)
-```
-tar -xzf pia*.tar.gz
-./pia-*-installer-linux.sh
-```
-
 ## Mounting Network Shares
 Create files with authentication details as described here: [Storing share passwords](https://wiki.archlinux.org/index.php/samba#Storing_share_passwords)
 
