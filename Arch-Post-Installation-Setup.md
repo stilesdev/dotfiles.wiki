@@ -20,6 +20,11 @@ If this is a new machine, edit `$HOME/.config/yadm/packages.sh` and at minimum, 
 yadm bootstrap
 ```
 
+### Reboot into desktop environment
+```
+reboot
+```
+
 ### Clone neovim config
 ```
 git clone git@github.com:stilesdev/init.lua ~/.config/nvim
