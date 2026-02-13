@@ -4,62 +4,18 @@ Steps to follow after completing system setup in [Arch Linux Installation](Arch-
 ## Desktop Setup
 Note: Make sure Yubikey is plugged in for later GPG configuration.
 
-### Install yay AUR helper
+### Clone dotfiles repository
 ```
-git clone https://aur.archlinux.org/yay.git
-cd yay
-makepkg -si
-```
-
-### Install vcsh
-```
-yay -S vcsh
+yadm clone --no-checkout --no-bootstrap https://github.com/stilesdev/dotfiles.git
+yadm checkout $HOME
 ```
 
-### Remove default bash files to avoid conflict when cloning dotfiles
-```
-rm ~/.bashrc ~/.bash_profile
-```
+### Define host settings
 
-### Clone base dotfiles repository
-```
-vcsh clone https://github.com/stilesdev/dotfiles.git base
-```
+If this is a new machine, edit `$HOME/.config/yadm/packages.sh` and at minimum, define the `GRAPHICS_VENDOR` variable for the host.
 
-### Run base bootstrap script
-```
-./.bootstrap/base
-```
 
-### Clone cli dotfiles repository
+### Run bootstrap script
 ```
-vcsh clone https://github.com/stilesdev/dotfiles-cli.git cli
+yadm bootstrap
 ```
-
-### Run cli bootstrap script
-```
-./.bootstrap/cli
-```
-
-### Clone gui dotfiles repository
-```
-vcsh clone https://github.com/stilesdev/dotfiles-gui.git gui
-```
-
-### Configure settings in gui bootstrap script if this is a new machine
-```
-vim .config/.bootstrap/gui
-```
-
-Add/edit entries in the case statement just below the package lists for the new hostname.
-
-### Run gui bootstrap script
-```
-./.bootstrap/gui
-```
-
-## Mounting Network Shares
-Create files with authentication details as described here: [Storing share passwords](https://wiki.archlinux.org/index.php/samba#Storing_share_passwords)
-
-Create systemd units as described here: 
-[Automatic mounting](https://wiki.archlinux.org/index.php/samba#As_systemd_unit)
