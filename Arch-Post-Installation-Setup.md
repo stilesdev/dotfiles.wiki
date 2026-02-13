@@ -19,3 +19,8 @@ If this is a new machine, edit `$HOME/.config/yadm/packages.sh` and at minimum, 
 ```
 yadm bootstrap
 ```
+
+### Clone neovim config
+```
+git clone git@github.com:stilesdev/init.lua ~/.config/nvim
+```
