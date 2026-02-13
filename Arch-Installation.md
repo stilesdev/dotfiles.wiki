@@ -1,11 +1,12 @@
+# Arch Linux Installation
+
 Arch Linux is installed by booting the target computer to an Arch livecd image (typically on a flash drive), which includes all of the needed utilities to install the operating system onto the target drive. Note that these steps are tailored toward UEFI systems, and would need to be adjusted to boot on systems running in BIOS or CSM mode.
 
 ## Useful Links
 - [Arch Linux Downloads](https://www.archlinux.org/download/)
 - [Official Installation Guide](https://wiki.archlinux.org/index.php/Installation_guide)
 - Components:
-    - Network Manager: [netctl](https://wiki.archlinux.org/index.php/Netctl)
-    - DHCP Client: [dhcpcd](https://wiki.archlinux.org/index.php/Dhcpcd)
+    - Network Manager: [NetworkManager](https://wiki.archlinux.org/title/NetworkManager)
     - Boot Loader: [systemd-boot](https://wiki.archlinux.org/index.php/Systemd-boot)
 
 ## Installation Steps
@@ -14,6 +15,15 @@ Arch Linux is installed by booting the target computer to an Arch livecd image (
 Internet access is required during installation. If using a wired connection, connect the ethernet cable to the machine before booting, and the machine will automatically receive an IP address via DHCP. If using wireless, see below for steps to connect once booted into the live media.
 
 Connect the flash drive to the machine, and boot to the live media. Once booted, check that the system is booted in 64-bit UEFI mode using `cat /sys/firmware/efi/fw_platform_size`, which should return `64`.
+
+### Start tmux session
+It is recommended to run the remaining steps in tmux in case output needs to be scrolled back for review.
+
+Default tmux keys for copy mode:
+
+`C-b` then `[` enters copy mode. `Esc` exits copy mode.
+
+In copy mode, `space` starts a selection and `enter` copies the selection.
 
 ### Connect to Wi-Fi
 
@@ -36,6 +46,9 @@ Connect to a network:
 `[iwd]# station <device> connect <ssid>`
 
 Verify internet connectivity by pinging any site before proceeding.
+
+### Full system encryption (optional)
+Follow [Encrypting an entire system](https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system#LVM_on_LUKS) if drive encryption is desired. Remember to use the LVM volumes created by this guide when creating filesystems below.
 
 ### Partition the drive
 Display detected drives using `fdisk -l`.
@@ -86,8 +99,7 @@ swapon /dev/sda4
 
 ### Run the first setup script
 ```
-cd <repo>/.bootstrap/system-install
-./1-after-creating-partitions.sh
+curl -L https://pkg.stiles.dev/arch-install.sh | bash -
 ```
 
 ### Chroot into the new system
@@ -95,14 +107,17 @@ cd <repo>/.bootstrap/system-install
 arch-chroot /mnt
 ```
 
-### Enable 32-bit packages
-
-Edit `/etc/pacman.conf` and uncomment the `multilib` section.
-
-### Run the second setup script
+### Clone system dotfiles and run system bootstrap
 ```
-/root/2-chroot-as-root.sh
+alias sysyadm="sudo -E yadm --yadm-dir /etc/yadm --yadm-data /usr/share/yadm"
+sysyadm clone --no-checkout --no-bootstrap -w / https://github.com/stilesdev/dotfiles-system
+sysyadm checkout /
+sysyadm bootstrap
+sysyadm remote set-url origin "git@github.com:stilesdev/dotfiles-system.git"
 ```
+
+### Finish encrypted setup
+If using encrypted drives, finish [configuring mkinitcpio and systemd-boot](https://wiki.archlinux.org/title/Dm-crypt/Encrypting_an_entire_system#Configuring_mkinitcpio_3).
 
 ### Reboot into the installed system
 ```
@@ -111,23 +126,7 @@ umount -R /mnt
 reboot
 ```
 
-### Set up networking
-If using a wired connection, copy one of the example profiles from `/etc/netctl/examples` to `/etc/netctl` and modify it as needed.
-
-If using a wireless connection, run `wifi-menu -o` and follow the prompts to connect to the network and create the profile.
-
-To connect to the configured network on startup, run:
-```
-netctl enable <profile>
-netctl start <profile>
-systemctl enable --now dhcpcd.service
-resolvconf -u
-```
-
 ### Enable NTP service
 ```
 timedatectl set-ntp true
 ```
-
-### Desktop environment setup
-Type `exit` to log out of the root account, then log in as the user that was just created. Follow the instructions in the [Post-Installation Setup](Arch-Post-Installation-Setup) to install the remaining packages and finish setting up the desktop environment.
