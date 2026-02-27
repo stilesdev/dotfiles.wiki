@@ -104,7 +104,7 @@ curl -L https://pkg.stiles.dev/arch-install.sh | bash -
 
 ### Chroot into the new system
 ```
-arch-chroot /mnt
+arch-chroot -S /mnt
 ```
 
 ### Clone system dotfiles and run system bootstrap
